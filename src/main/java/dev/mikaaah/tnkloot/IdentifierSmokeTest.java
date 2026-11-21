@@ -7,8 +7,6 @@ import dev.mikaaah.tnkloot.menu.*;
 import dev.shadowsoffire.apotheosis.Apoth;
 import dev.shadowsoffire.apotheosis.affix.ItemAffixes;
 import net.minecraft.core.BlockPos;
-import net.minecraft.server.level.ClientInformation;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -63,7 +61,6 @@ public final class IdentifierSmokeTest {
             menu.removed(player);
             require(player.getInventory().items.stream().mapToInt(ItemStack::getCount).sum() == 7, "Duplicate close duplicated items");
 
-            // Insufficient funds must preserve the complete batch.
             player.getInventory().clearContent();
             TnkMenu unpaid = new TnkMenu(TnkMenus.IDENTIFY.get(), 2, player.getInventory(), false);
             unpaid.getSlot(0).set(UnidentifiedWeaponItem.create(0));
@@ -72,7 +69,6 @@ public final class IdentifierSmokeTest {
             unpaid.removed(player);
             player.getInventory().clearContent();
 
-            // Exercise normal rolling completion using server game-time increments.
             player.getInventory().setItem(0, new ItemStack(Items.EMERALD, 7));
             TnkMenu completed = new TnkMenu(TnkMenus.IDENTIFY.get(), 3, player.getInventory(), false);
             for (int i = 0; i < 7; i++) completed.getSlot(i).set(UnidentifiedWeaponItem.create(0));

@@ -35,7 +35,9 @@ public final class IdentifierInteractions {
         try {
             String[] coordinates = tag.substring(PREFIX.length()).split("\\.");
             return new BlockPos(Integer.parseInt(coordinates[0]), Integer.parseInt(coordinates[1]), Integer.parseInt(coordinates[2]));
-        } catch (IllegalArgumentException | IndexOutOfBoundsException ex) { return null; }
+        } catch (IllegalArgumentException | IndexOutOfBoundsException ex) {
+            return null;
+        }
     }
     public static void onAttack(AttackEntityEvent event) {
         if (isIdentifier(event.getTarget())) event.setCanceled(true);
@@ -44,7 +46,10 @@ public final class IdentifierInteractions {
         if (isIdentifier(event.getEntity())) event.setCanceled(true);
     }
     public static void onDeath(LivingDeathEvent event) {
-        if (isIdentifier(event.getEntity())) { event.setCanceled(true); event.getEntity().setHealth(event.getEntity().getMaxHealth()); }
+        if (isIdentifier(event.getEntity())) {
+            event.setCanceled(true);
+            event.getEntity().setHealth(event.getEntity().getMaxHealth());
+        }
     }
     public static void onTick(EntityTickEvent.Post event) {
         if (!(event.getEntity() instanceof Villager v) || !(v.level() instanceof ServerLevel level) || !isIdentifier(v)) return;
@@ -52,7 +57,9 @@ public final class IdentifierInteractions {
         if (pos == null || !level.hasChunkAt(pos)) return;
         var state = level.getBlockState(pos);
         if (!(state.getBlock() instanceof IdentifierBlock)) {
-            IdentifierBlock.particles(level, v, false); v.discard(); return;
+            IdentifierBlock.particles(level, v, false);
+            v.discard();
+            return;
         }
         IdentifierBlock.position(v, pos, state);
     }

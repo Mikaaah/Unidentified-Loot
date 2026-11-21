@@ -8,7 +8,6 @@ import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 
-/** Compact vanilla-style counter: seven inputs, a currency icon and confirmation. */
 public final class TnkMenuScreen extends AbstractContainerScreen<TnkMenu> {
     private Button confirm;
     public TnkMenuScreen(TnkMenu menu, Inventory inventory, Component title) {

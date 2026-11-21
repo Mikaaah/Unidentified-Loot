@@ -40,7 +40,6 @@ public final class ApotheosisCompat {
         if (affixes.size() == 0)
             throw new IllegalStateException("No eligible affixes for " + stack.getItem() + " at rarity " + wanted);
         var names = new ArrayList<>(affixes.keySet());
-        // Keep the display name tied to actual affixes and the configured rarity.
         String key = names.size() > 1 ? "misc.apotheosis.affix_name.three" : "misc.apotheosis.affix_name.two";
         AffixHelper.setName(stack, Component.translatable(key, names.getFirst().get().getName(true), "",
             names.size() > 1 ? names.getLast().get().getName(false) : "")

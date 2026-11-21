@@ -9,7 +9,6 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import java.util.function.Supplier;
 
-/** All player-facing blocks and items, available together in Creative inventory. */
 public final class TnkCreativeTabs {
     public static final DeferredRegister<CreativeModeTab> TABS =
         DeferredRegister.create(Registries.CREATIVE_MODE_TAB, TnkLoot.MOD_ID);

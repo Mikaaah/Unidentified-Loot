@@ -41,10 +41,15 @@ public final class IdentifierBlock extends Block {
         double z = pos.getZ() + 0.5 - front.getStepZ() * 1.35;
         float yaw = front.toYRot();
         villager.moveTo(x, pos.getY(), z, yaw, 0);
-        villager.setYHeadRot(yaw); villager.setYBodyRot(yaw);
-        villager.yRotO = yaw; villager.yHeadRotO = yaw; villager.yBodyRotO = yaw;
+        villager.setYHeadRot(yaw);
+        villager.setYBodyRot(yaw);
+        villager.yRotO = yaw;
+        villager.yHeadRotO = yaw;
+        villager.yBodyRotO = yaw;
         villager.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);
-        villager.setNoAi(true); villager.setNoGravity(true); villager.setInvulnerable(true);
+        villager.setNoAi(true);
+        villager.setNoGravity(true);
+        villager.setInvulnerable(true);
         villager.clearFire();
     }
 
@@ -92,7 +97,10 @@ public final class IdentifierBlock extends Block {
         if (!state.is(newState.getBlock()) && !level.isClientSide && level instanceof ServerLevel serverLevel) {
             String tag = npcTag(pos);
             serverLevel.getEntitiesOfClass(Villager.class, new AABB(pos).inflate(1.8), v -> v.getTags().contains(tag))
-                .forEach(v -> { particles(serverLevel, v, false); v.discard(); });
+                .forEach(v -> {
+                    particles(serverLevel, v, false);
+                    v.discard();
+                });
         }
         super.onRemove(state, level, pos, newState, moved);
     }

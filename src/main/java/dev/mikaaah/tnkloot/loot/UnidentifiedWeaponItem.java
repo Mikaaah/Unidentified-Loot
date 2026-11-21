@@ -8,7 +8,6 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
@@ -24,7 +23,10 @@ import java.util.List;
 /** Category-specific token with immutable rank and roll seed stored in 1.21.1 data components. */
 public final class UnidentifiedWeaponItem extends Item {
     private final Category category;
-    public UnidentifiedWeaponItem(Item.Properties properties, Category category) { super(properties); this.category = category; }
+    public UnidentifiedWeaponItem(Item.Properties properties, Category category) {
+        super(properties);
+        this.category = category;
+    }
     public Category category() { return category; }
     public static ItemStack create(int rank) { return create(Category.WEAPON, rank); }
     public static ItemStack create(Category category, int rank) {
@@ -74,12 +76,18 @@ public final class UnidentifiedWeaponItem extends Item {
     public static void remove(ServerPlayer player, Item item, int amount) {
         for (ItemStack stack : player.getInventory().items) {
             int taken = Math.min(amount, stack.is(item) ? stack.getCount() : 0);
-            if (taken > 0) { stack.shrink(taken); amount -= taken; }
+            if (taken > 0) {
+                stack.shrink(taken);
+                amount -= taken;
+            }
             if (amount == 0) return;
         }
         for (ItemStack stack : player.getInventory().offhand) {
             int taken = Math.min(amount, stack.is(item) ? stack.getCount() : 0);
-            if (taken > 0) { stack.shrink(taken); amount -= taken; }
+            if (taken > 0) {
+                stack.shrink(taken);
+                amount -= taken;
+            }
             if (amount == 0) return;
         }
     }

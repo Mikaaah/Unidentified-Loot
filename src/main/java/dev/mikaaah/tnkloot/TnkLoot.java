@@ -10,7 +10,6 @@ import dev.mikaaah.tnkloot.progression.ProgressionEvents;
 import dev.mikaaah.tnkloot.menu.TnkMenus;
 import dev.mikaaah.tnkloot.loot.IdentifierInteractions;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.item.BlockItem;
 import net.neoforged.bus.api.IEventBus;
