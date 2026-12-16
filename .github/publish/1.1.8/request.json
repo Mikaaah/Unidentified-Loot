@@ -1,0 +1,41 @@
+{
+  "project_id": 1753149,
+  "version": "1.1.8",
+  "filename": "tnkloot-1.1.8-tnk-neoforge-1.21.1.jar",
+  "sha256": "ce8632be8d707fa6a96c376e86faf41b1f2781c557518cd0290cc00876f15829",
+  "release_type": "release",
+  "game_versions": [
+    "1.21.1",
+    "NeoForge",
+    "Client",
+    "Server"
+  ],
+  "relations": [
+    {
+      "slug": "apotheosis",
+      "projectID": 313970,
+      "type": "requiredDependency"
+    },
+    {
+      "slug": "placebo",
+      "projectID": 283644,
+      "type": "requiredDependency"
+    },
+    {
+      "slug": "patchouli",
+      "projectID": 306770,
+      "type": "requiredDependency"
+    },
+    {
+      "slug": "apothic-attributes",
+      "projectID": 898963,
+      "type": "requiredDependency"
+    },
+    {
+      "slug": "towns-kingdoms-progression",
+      "projectID": 1789363,
+      "type": "requiredDependency"
+    }
+  ],
+  "publication_attempt": 1
+}
