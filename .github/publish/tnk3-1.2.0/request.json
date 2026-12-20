@@ -1,0 +1,13 @@
+{
+  "project_id": 547038,
+  "filename": "TNK3 - Beyond the Forge-v1.2.0.zip",
+  "version": "v1.2.0",
+  "release_type": "release",
+  "game_versions": [
+    "1.21.1",
+    "NeoForge"
+  ],
+  "sha256": "05c0f732a4b0674441d78d24c6278043211dea58af98244f065f677940dd6989",
+  "bytes": 116366211,
+  "changelog": "https://mikaaah.github.io/TownsAndKingdoms/releases/1-2-0/"
+}

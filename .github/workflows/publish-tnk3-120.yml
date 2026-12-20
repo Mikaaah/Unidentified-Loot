@@ -1,0 +1,51 @@
+name: Publish Towns & Kingdoms 3 v1.2.0 to CurseForge
+on:
+  push:
+    branches: ['publish/tnk3-curseforge-1.2.0']
+    paths: ['.github/publish/tnk3-1.2.0/request.json']
+permissions:
+  contents: read
+concurrency:
+  group: curseforge-547038-1-2-0
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'Mikaaah/Unidentified-Loot' && github.ref == 'refs/heads/publish/tnk3-curseforge-1.2.0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/publish/tnk3-1.2.0
+      - name: Check existing releases and prepare a one-time transfer key
+        id: prepare
+        run: python3 .github/publish/tnk3-1.2.0/publish.py prepare
+      - name: Share the public transfer key
+        if: steps.prepare.outputs.public != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: tnk3-public-${{ steps.prepare.outputs.public }}
+          path: transfer-public.txt
+          retention-days: 1
+      - name: Receive the original ZIP and verify the checksum and manifest
+        if: steps.prepare.outputs.public != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/publish/tnk3-1.2.0/publish.py receive
+      - name: Publish the verified modpack to CurseForge project 547038
+        if: steps.prepare.outputs.public != ''
+        env:
+          CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
+        run: python3 .github/publish/tnk3-1.2.0/publish.py publish
+      - name: Remove temporary transfer files
+        if: always()
+        run: rm -f "$RUNNER_TEMP/tnk3-transfer.secret" "$RUNNER_TEMP/tnk3-package.zip"
+      - name: Save the upload receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tnk3-1.2.0-curseforge-receipt
+          path: curseforge-upload-receipt.json
+          if-no-files-found: ignore
