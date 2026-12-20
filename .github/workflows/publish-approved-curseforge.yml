@@ -1,17 +1,17 @@
-name: Publish approved Unidentified Loot 1.2.0
+name: Publish approved Unidentified Loot 1.2.1
 on:
   push:
-    branches: [publish/curseforge-1.2.0]
+    branches: [publish/curseforge-1.2.1]
     paths:
-      - '.github/publish/1.2.0/request.json'
+      - '.github/publish/1.2.1/request.json'
 concurrency:
-  group: curseforge-unidentified-loot-1753149-1.2.0
+  group: curseforge-unidentified-loot-1753149-1.2.1
   cancel-in-progress: false
 permissions:
   contents: read
 jobs:
   publish:
-    if: github.repository == 'Mikaaah/Unidentified-Loot' && github.ref == 'refs/heads/publish/curseforge-1.2.0'
+    if: github.repository == 'Mikaaah/Unidentified-Loot' && github.ref == 'refs/heads/publish/curseforge-1.2.1'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -27,6 +27,6 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: Unidentified-Loot-1.2.0-CurseForge-receipt
+          name: Unidentified-Loot-1.2.1-CurseForge-receipt
           path: curseforge-upload-receipt.json
 
