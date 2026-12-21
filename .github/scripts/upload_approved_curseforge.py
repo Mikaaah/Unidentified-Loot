@@ -3,15 +3,15 @@ from pathlib import Path
 import hashlib, io, json, os, sys, tomllib, urllib.error, urllib.request, uuid, zipfile
 
 ROOT = Path(__file__).resolve().parents[2]
-FOLDER = ROOT / '.github/publish/1.2.1'
+FOLDER = ROOT / '.github/publish/1.3.0.2'
 CF = 'https://minecraft.curseforge.com'
 RECEIPT = ROOT / 'curseforge-upload-receipt.json'
 TOKEN = os.environ.get('CURSEFORGE_TOKEN', '')
-state = {'project_id': 1753149, 'version': '1.2.1', 'status': 'validating'}
+state = {'project_id': 1753149, 'version': '1.3.0.2', 'status': 'validating'}
 def save():
     RECEIPT.write_text(json.dumps(state, indent=2) + '\n')
 def request_json(url, *, authenticated=False, body=None, content_type=None):
-    headers = {'Accept': 'application/json', 'User-Agent': 'TNK-Unidentified-Loot-release/1.2.1'}
+    headers = {'Accept': 'application/json', 'User-Agent': 'TNK-Unidentified-Loot-release/1.3.0.2'}
     if authenticated:
         headers['X-Api-Token'] = TOKEN
     if content_type:
@@ -33,15 +33,15 @@ def version_id(versions, name):
     return ids.pop()
 
 def main():
-    if os.environ.get('GITHUB_REPOSITORY') != 'Mikaaah/Unidentified-Loot' or os.environ.get('GITHUB_REF') != 'refs/heads/publish/curseforge-1.2.1':
+    if os.environ.get('GITHUB_REPOSITORY') != 'Mikaaah/Unidentified-Loot' or os.environ.get('GITHUB_REF') != 'refs/heads/publish/curseforge-1.3.0.2':
         raise RuntimeError('Publishing is restricted to the explicitly authorized release branch')
     if not TOKEN:
         raise RuntimeError('CURSEFORGE_TOKEN repository secret is missing')
     spec = json.loads((FOLDER / 'request.json').read_text())
-    if spec['project_id'] != 1753149 or spec['version'] != '1.2.1':
+    if spec['project_id'] != 1753149 or spec['version'] != '1.3.0.2':
         raise RuntimeError('Unexpected target project or version')
     jar = FOLDER / spec['filename']
-    if jar.name != 'tnkloot-1.2.1-tnk-neoforge-1.21.1.jar':
+    if jar.name != 'tnkloot-1.3.0.2-tnk-neoforge-1.21.1.jar':
         raise RuntimeError('Unexpected artifact filename')
     payload = jar.read_bytes()
     digest = hashlib.sha256(payload).hexdigest()
@@ -49,7 +49,7 @@ def main():
         raise RuntimeError('Approved artifact checksum mismatch')
     with zipfile.ZipFile(io.BytesIO(payload)) as z:
         meta = tomllib.loads(z.read('META-INF/neoforge.mods.toml').decode())
-        if meta['mods'][0]['modId'] != 'tnkloot' or meta['mods'][0]['version'] != '1.2.1':
+        if meta['mods'][0]['modId'] != 'tnkloot' or meta['mods'][0]['version'] != '1.3.0.2':
             raise RuntimeError('FML release identity mismatch')
         progression = next(d for d in meta['dependencies']['tnkloot'] if d['modId'] == 'tnkprogression')
         if progression['versionRange'] != '[1.1.14,)':
@@ -62,6 +62,9 @@ def main():
     rows = existing.get('data', existing) if isinstance(existing, dict) else existing
     for row in rows:
         if row.get('fileName') == jar.name:
+            sha1s = {h['value'].lower() for h in row.get('hashes', []) if h.get('algo') == 1}
+            if hashlib.sha1(payload).hexdigest() not in sha1s:
+                raise RuntimeError('Conflicting file already exists or could not be verified')
             state.update(status='already_uploaded', file_id=int(row['id']))
             save()
             print('CURSEFORGE_ALREADY_UPLOADED', state['file_id'], flush=True)
@@ -108,4 +111,3 @@ except Exception as exc:
     save()
     print(type(exc).__name__ + ': ' + state['error'], file=sys.stderr)
     raise SystemExit(1)
-
