@@ -75,8 +75,7 @@ def main():
         selected.append(version_id(versions, label))
     metadata = {'displayName': jar.name, 'releaseType': spec['release_type'],
                 'changelogType': 'html', 'changelog': (FOLDER / 'changelog.html').read_text(),
-                'gameVersions': selected, 'isMarkedForManualRelease': False,
-                'relations': {'projects': spec['relations']}}
+                'gameVersions': selected, 'isMarkedForManualRelease': False}
     state.update(game_versions=dict(zip(spec['game_versions'], selected)), status='ready')
     save()
     boundary = 'tnk-approved-' + uuid.uuid4().hex
@@ -100,7 +99,8 @@ try:
 except urllib.error.HTTPError as exc:
     state.update(status='rejected' if 400 <= exc.code < 500 else 'uncertain', http_status=exc.code)
     save()
-    print('CURSEFORGE_HTTP_ERROR', exc.code, file=sys.stderr)
+    detail = exc.read(2000).decode('utf-8', 'replace').replace(TOKEN, '[redacted]') if TOKEN else ''
+    print('CURSEFORGE_HTTP_ERROR', exc.code, repr(detail[:1000]), file=sys.stderr)
     raise SystemExit(1)
 except Exception as exc:
     state['status'] = 'uncertain' if state.get('status') == 'uploading' else 'failed_before_upload'
