@@ -1,0 +1,14 @@
+{
+  "project_id": 1814677,
+  "version": "1.0.5",
+  "filename": "thaumicpunchy-1.0.5-neoforge-1.21.1.jar",
+  "sha256": "72b7c8da03768a73d84b81ddacd7e9d82196ad85c56cb56513c1c6ddb6d7e452",
+  "release_type": "release",
+  "game_versions": [
+    "1.21.1",
+    "NeoForge",
+    "Client"
+  ],
+  "relations": [],
+  "publication_attempt": 1
+}

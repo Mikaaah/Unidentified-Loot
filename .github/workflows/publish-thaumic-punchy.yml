@@ -1,0 +1,33 @@
+name: Publish approved Thaumic Punchy 1.0.5
+on:
+  push:
+    branches: [publish/thaumic-punchy-1.0.5-1.21.1]
+    paths:
+      - '.github/publish/thaumic-punchy-1.0.5/request.json'
+concurrency:
+  group: curseforge-thaumic-punchy-1814677-1.0.5
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  publish:
+    if: github.repository == 'Mikaaah/Unidentified-Loot' && github.ref == 'refs/heads/publish/thaumic-punchy-1.0.5-1.21.1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify and upload the approved JAR
+        env:
+          CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
+        run: python .github/scripts/upload_thaumic_punchy_1_0_5.py
+      - name: Keep the upload receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Thaumic-Punchy-1.0.5-CurseForge-receipt
+          path: curseforge-upload-receipt.json
